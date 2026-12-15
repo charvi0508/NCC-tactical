@@ -1,0 +1,7 @@
+At the bottom of your existing index.html, keep this line:
+<script src="script.js"></script>
+
+Add this immediately after it:
+<script src="database.js"></script>
+
+Both lines must remain before </body>.

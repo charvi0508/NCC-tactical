@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCC Cadet Tactical Management Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="wing-army">
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+      <div class="loading-emblem"><i class="fas fa-shield-halved"></i></div>
+      <div class="loading-text">
+        <span class="loading-title">NCC TACTICAL</span>
+        <span class="loading-subtitle">CADET MANAGEMENT SYSTEM</span>
+      </div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar"></div>
+      </div>
+      <span class="loading-tagline">UNITY AND DISCIPLINE</span>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- LANDING PAGE -->
+  <div class="page active" id="landingPage">
+    <nav class="landing-nav" id="landingNav">
+      <div class="nav-brand">
+        <i class="fas fa-shield-halved"></i>
+        <span>NCC <span class="accent">TACTICAL</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#wings">Wings</a></li>
+        <li><a href="#features">Features</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="nav-hamburger" onclick="toggleMobileNav()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#hero" onclick="toggleMobileNav()">Home</a>
+      <a href="#about" onclick="toggleMobileNav()">About</a>
+      <a href="#wings" onclick="toggleMobileNav()">Wings</a>
+      <a href="#features" onclick="toggleMobileNav()">Features</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-crosshairs"></i> OFFICIAL TACTICAL PORTAL
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-line">DIRECTING</span>
+          <span class="hero-title-line accent-text">THE FUTURE</span>
+          <span class="hero-title-line">OF CADETS</span>
+        </h1>
+        <p class="hero-subtitle">
+          Next-generation management dashboard for National Cadet Corps across Army, Navy, and Air Wings. Track readiness, physical fitness, camp deployments, and cadet merit.
+        </p>
+        <div class="hero-cta">
+          <a href="#wings" class="btn-hero-primary">
+            Select Wing Portal <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#features" class="btn-hero-secondary">
+            Explore Capabilities
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num" data-target="1010">1,010</span>
+            <span class="stat-label">Active Cadets</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num" data-target="15">15</span>
+            <span class="stat-label">Annual Camps</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num" data-target="91">91%</span>
+            <span class="stat-label">Avg Attendance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-emblem">
+        <div class="emblem-ring ring-1"></div>
+        <div class="emblem-ring ring-2"></div>
+        <div class="emblem-ring ring-3"></div>
+        <div class="emblem-core">
+          <i class="fas fa-shield-halved"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">TRI-SERVICE INTEGRATION</span>
+          <h2>Unified Operational Command</h2>
+          <p>Designed specifically to empower unit officers and senior cadets with real-time operational metrics across all tri-service divisions.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card glass-card">
+            <div class="about-icon army-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>Ground Forces</h3>
+            <p>Comprehensive tracking of infantry drills, weapon safety certifications, obstacle courses, and fieldcraft drills.</p>
+          </div>
+          <div class="about-card glass-card">
+            <div class="about-icon navy-icon"><i class="fas fa-anchor"></i></div>
+            <h3>Naval Operations</h3>
+            <p>Monitors seamanship modules, boat pulling competitions, oceanic navigation practice, and swimming qualifiers.</p>
+          </div>
+          <div class="about-card glass-card">
+            <div class="about-icon air-icon"><i class="fas fa-jet-fighter-up"></i></div>
+            <h3>Aviation Wing</h3>
+            <p>Logbook analytics for gliding hours, aeromodelling workshops, drone safety rules, and flight simulation modules.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wings Section -->
+    <section class="wings-section" id="wings">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">SELECT WING PORTAL</span>
+          <h2>Access Command Dashboards</h2>
+          <p>Choose your wing to load wing-specific styling, cadet rosters, attendance logs, and tailored training analytics.</p>
+        </div>
+        <div class="wings-grid">
+          <!-- Army Wing -->
+          <div class="wing-card army-card glass-card" onclick="selectWing('army')">
+            <div class="wing-card-bg army-bg"></div>
+            <div class="wing-card-glow army-glow"></div>
+            <div class="wing-badge">ARMY WING</div>
+            <div class="wing-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>Army Wing</h3>
+            <p>Ground forces training, drill exercises, obstacle courses and leadership programs for frontline cadets.</p>
+            <ul class="wing-features">
+              <li><i class="fas fa-check-circle"></i> Infantry Training</li>
+              <li><i class="fas fa-check-circle"></i> Map Reading & Navigation</li>
+              <li><i class="fas fa-check-circle"></i> First Aid & Survival</li>
+              <li><i class="fas fa-check-circle"></i> Weapon Handling</li>
+            </ul>
+            <button class="btn-wing army-btn">Enter Dashboard <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <!-- Navy Wing -->
+          <div class="wing-card navy-card glass-card" onclick="selectWing('navy')">
+            <div class="wing-card-bg navy-bg"></div>
+            <div class="wing-card-glow navy-glow"></div>
+            <div class="wing-badge">NAVY WING</div>
+            <div class="wing-icon"><i class="fas fa-anchor"></i></div>
+            <h3>Navy Wing</h3>
+            <p>Naval seamanship, sailing, boat pulling and maritime navigation for cadets destined for the sea.</p>
+            <ul class="wing-features">
+              <li><i class="fas fa-check-circle"></i> Seamanship & Sailing</li>
+              <li><i class="fas fa-check-circle"></i> Navigation & Signaling</li>
+              <li><i class="fas fa-check-circle"></i> Boat Pulling</li>
+              <li><i class="fas fa-check-circle"></i> Diving & Swimming</li>
+            </ul>
+            <button class="btn-wing navy-btn">Enter Dashboard <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <!-- Air Wing -->
+          <div class="wing-card air-card glass-card" onclick="selectWing('air')">
+            <div class="wing-card-bg air-bg"></div>
+            <div class="wing-card-glow air-glow"></div>
+            <div class="wing-badge">AIR WING</div>
+            <div class="wing-icon"><i class="fas fa-jet-fighter-up"></i></div>
+            <h3>Air Wing</h3>
+            <p>Aeronautics, gliding, microlighting and aviation training for cadets with eyes set on the skies.</p>
+            <ul class="wing-features">
+              <li><i class="fas fa-check-circle"></i> Gliding & Flying</li>
+              <li><i class="fas fa-check-circle"></i> Aeromodelling</li>
+              <li><i class="fas fa-check-circle"></i> Meteorology</li>
+              <li><i class="fas fa-check-circle"></i> Air Navigation</li>
+            </ul>
+            <button class="btn-wing air-btn">Enter Dashboard <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">SYSTEM FEATURES</span>
+          <h2>High Performance Architecture</h2>
+          <p>Built with lightweight, responsive technology offering offline state preservation and responsive UI.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-item glass-card">
+            <i class="fas fa-clipboard-check feature-icon"></i>
+            <h4>Attendance System</h4>
+            <p>Mark, filter, and track parade attendance records instantly with local persistent state.</p>
+          </div>
+          <div class="feature-item glass-card">
+            <i class="fas fa-trophy feature-icon"></i>
+            <h4>Best Cadet Leaderboard</h4>
+            <p>Automated point accumulation, badge distributions, and podium standings for top cadets.</p>
+          </div>
+          <div class="feature-item glass-card">
+            <i class="fas fa-heartbeat feature-icon"></i>
+            <h4>Fitness Analytics</h4>
+            <p>Built-in BMI calculator, running log, pushup tracker, and analytics.</p>
+          </div>
+          <div class="feature-item glass-card">
+            <i class="fas fa-bell feature-icon"></i>
+            <h4>Notification Hub</h4>
+            <p>Real-time alert dispatch for parade reminders, urgent medical tests, and camp selections.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <i class="fas fa-shield-halved"></i> NCC CADET MANAGEMENT SYSTEM
+        </div>
+        <p class="footer-motto">"Unity and Discipline — Ekta aur Anushasan"</p>
+        <div class="footer-links">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#wings">Wings</a>
+          <a href="#features">Features</a>
+        </div>
+        <p class="footer-copy">&copy; 2025 NCC Tactical Systems. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="dashboardPage" style="display: none;">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <i class="fas fa-shield-halved" id="sidebarIcon"></i>
+          <div>
+            <span class="sidebar-title">NCC TACTICAL</span>
+            <span class="sidebar-wing-label" id="sidebarWingLabel">ARMY WING</span>
+          </div>
+        </div>
+        <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-xmark"></i></button>
+      </div>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar"><i class="fas fa-user-shield"></i></div>
+        <div>
+          <span class="profile-name" id="sidebarProfileName">Commanding Officer</span>
+          <span class="profile-rank" id="sidebarRank">Tri-Service Director</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')">
+          <i class="fas fa-gauge-high"></i> <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-section="attendance" onclick="showSection('attendance')">
+          <i class="fas fa-clipboard-check"></i> <span>Attendance</span>
+        </div>
+        <div class="nav-item" data-section="camps" onclick="showSection('camps')">
+          <i class="fas fa-tent"></i> <span>Camp Details</span>
+        </div>
+        <div class="nav-item" data-section="leaderboard" onclick="showSection('leaderboard')">
+          <i class="fas fa-trophy"></i> <span>Leaderboard</span>
+        </div>
+        <div class="nav-item" data-section="fitness" onclick="showSection('fitness')">
+          <i class="fas fa-heartbeat"></i> <span>Fitness Tracker</span>
+        </div>
+        <div class="nav-item" data-section="profile" onclick="showSection('profile')">
+          <i class="fas fa-building-columns"></i> <span>HQ Oversight</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-theme" onclick="toggleTheme()">
+          <i class="fas fa-moon"></i> <span>Toggle Theme</span>
+        </button>
+        <button class="btn-back-landing" onclick="backToLanding()">
+          <i class="fas fa-right-from-bracket"></i> <span>Exit Command</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" onclick="toggleWingDropdown()" id="topbarMenuBtn" title="Switch Wing Command">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="wing-dropdown-container">
+            <button class="topbar-wing-btn" onclick="toggleWingDropdown()" id="wingDropdownBtn" title="Click to switch Wing">
+              <span id="topbarWing">ARMY WING</span>
+              <i class="fas fa-chevron-down dropdown-arrow"></i>
+            </button>
+            <div class="wing-dropdown-menu" id="wingDropdownMenu">
+              <div class="dropdown-header"><i class="fas fa-layer-group"></i> Switch Wing Command</div>
+              <div class="wing-dropdown-item army-item" onclick="selectWing('army'); closeWingDropdown();">
+                <i class="fas fa-shield-halved"></i>
+                <div class="item-text">
+                  <strong>Army Wing</strong>
+                  <small>Ground Forces • Infantry</small>
+                </div>
+              </div>
+              <div class="wing-dropdown-item navy-item" onclick="selectWing('navy'); closeWingDropdown();">
+                <i class="fas fa-anchor"></i>
+                <div class="item-text">
+                  <strong>Navy Wing</strong>
+                  <small>Naval Seamanship • Maritime</small>
+                </div>
+              </div>
+              <div class="wing-dropdown-item air-item" onclick="selectWing('air'); closeWingDropdown();">
+                <i class="fas fa-jet-fighter-up"></i>
+                <div class="item-text">
+                  <strong>Air Wing</strong>
+                  <small>Aviation Flight Controls</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="breadcrumb-sep"><i class="fas fa-chevron-right"></i></span>
+          <span id="topbarSection" class="topbar-section-title">Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search cadets..." id="globalSearch" oninput="globalSearchHandler()" />
+          </div>
+          <div class="topbar-user" onclick="showSection('profile')">
+            <div class="topbar-avatar" id="topbarAvatar"><i class="fas fa-user-shield"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTIONS WRAPPER -->
+      <div class="sections-wrapper">
+
+        <!-- DASHBOARD SECTION -->
+        <section class="content-section active" id="sec-dashboard">
+          <div class="section-title-bar">
+            <h2><i class="fas fa-gauge-high"></i> Dashboard</h2>
+            <span class="wing-chip" id="dashWingChip">ARMY WING</span>
+          </div>
+
+          <!-- Wing Banner -->
+          <div class="wing-banner" id="wingBanner">
+            <div class="banner-content">
+              <div class="banner-icon" id="bannerIcon"><i class="fas fa-shield-halved"></i></div>
+              <div class="banner-text">
+                <h3 id="bannerTitle">Army Wing Command Center</h3>
+                <p id="bannerSubtitle">Ground Forces • Infantry Training • Leadership Development</p>
+              </div>
+              <div class="banner-stats">
+                <div class="b-stat"><span id="bStatCadets">420</span><small>Cadets</small></div>
+                <div class="b-stat"><span id="bStatAtt">91%</span><small>Attendance</small></div>
+                <div class="b-stat"><span id="bStatCamps">6</span><small>Camps</small></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card glass-card">
+              <div class="stat-card-icon"><i class="fas fa-users"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-num" id="statTotalCadets">420</span>
+                <span class="stat-card-label">Total Cadets</span>
+              </div>
+              <div class="stat-card-trend up"><i class="fas fa-arrow-trend-up"></i> +12</div>
+            </div>
+            <div class="stat-card glass-card">
+              <div class="stat-card-icon"><i class="fas fa-clipboard-check"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-num" id="statAttPct">91%</span>
+                <span class="stat-card-label">Attendance</span>
+              </div>
+              <div class="stat-card-trend up"><i class="fas fa-arrow-trend-up"></i> +3%</div>
+            </div>
+            <div class="stat-card glass-card">
+              <div class="stat-card-icon"><i class="fas fa-tent"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-num" id="statUpcomingCamps">6</span>
+                <span class="stat-card-label">Upcoming Camps</span>
+              </div>
+              <div class="stat-card-trend neutral"><i class="fas fa-minus"></i> Active</div>
+            </div>
+            </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <div class="chart-card glass-card">
+              <div class="chart-header">
+                <h4><i class="fas fa-chart-bar"></i> Monthly Attendance</h4>
+              </div>
+              <canvas id="attendanceChart" height="200"></canvas>
+            </div>
+            <div class="chart-card glass-card">
+              <div class="chart-header">
+                <h4><i class="fas fa-chart-pie"></i> Cadet Distribution</h4>
+              </div>
+              <canvas id="distributionChart" height="200"></canvas>
+            </div>
+          </div>
+
+          <!-- Best Cadet + Fitness Summary -->
+          <div class="lower-row">
+            <div class="best-cadet-card glass-card">
+              <div class="bc-header">
+                <i class="fas fa-crown"></i>
+                <h4>Best Cadet Spotlight</h4>
+              </div>
+              <div class="bc-body" id="bestCadetSpotlight">
+                <div class="bc-avatar"><i class="fas fa-user-shield"></i></div>
+                <div class="bc-info">
+                  <h3 id="bcName">CDT Priya Menon</h3>
+                  <span id="bcRank" class="bc-rank-badge">Senior Under Officer</span>
+                  <div class="bc-points"><i class="fas fa-star"></i> <span id="bcPoints">2,840</span> pts</div>
+                  <div class="bc-badges">
+                    <span class="badge-pill gold"><i class="fas fa-medal"></i> Gold</span>
+                    <span class="badge-pill silver"><i class="fas fa-shield-halved"></i> Elite</span>
+                    <span class="badge-pill bronze"><i class="fas fa-trophy"></i> Top</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fitness-summary-card glass-card">
+              <div class="fs-header">
+                <i class="fas fa-heartbeat"></i>
+                <h4>Fitness Summary</h4>
+              </div>
+              <div class="fs-items">
+                <div class="fs-item">
+                  <span class="fs-label"><i class="fas fa-running"></i> Running</span>
+                  <div class="fs-bar"><div class="fs-fill" style="width:78%" id="runBar"></div></div>
+                  <span class="fs-val">78%</span>
+                </div>
+                <div class="fs-item">
+                  <span class="fs-label"><i class="fas fa-dumbbell"></i> Pushups</span>
+                  <div class="fs-bar"><div class="fs-fill" style="width:85%" id="pushupBar"></div></div>
+                  <span class="fs-val">85%</span>
+                </div>
+                <div class="fs-item">
+                  <span class="fs-label"><i class="fas fa-weight-scale"></i> BMI</span>
+                  <div class="fs-bar"><div class="fs-fill" style="width:92%" id="bmiBar"></div></div>
+                  <span class="fs-val">Normal</span>
+                </div>
+              </div>
+              <button class="btn-outline-sm" onclick="showSection('fitness')">Full Report <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ATTENDANCE SECTION -->
+        <section class="content-section" id="sec-attendance">
+          <div class="section-title-bar">
+            <h2><i class="fas fa-clipboard-check"></i> Attendance System</h2>
+            <button class="btn-primary-sm" onclick="openAddAttendanceModal()"><i class="fas fa-plus"></i> Mark Attendance</button>
+          </div>
+
+          <div class="att-overview">
+            <div class="att-stat glass-card">
+              <div class="att-circle" id="attCircle">
+                <svg viewBox="0 0 100 100">
+                  <circle class="bg-circle" cx="50" cy="50" r="40"/>
+                  <circle class="prog-circle" id="attProgCircle" cx="50" cy="50" r="40" style="stroke-dasharray: 0, 251;"/>
+                </svg>
+                <span id="attPctDisplay">91%</span>
+              </div>
+              <div class="att-stat-info">
+                <h4>Overall Attendance</h4>
+                <p>Last 30 days</p>
+              </div>
+            </div>
+            <div class="att-quick-stats">
+              <div class="quick-stat glass-card">
+                <i class="fas fa-user-check"></i>
+                <span id="attPresent">384</span>
+                <small>Present</small>
+              </div>
+              <div class="quick-stat glass-card">
+                <i class="fas fa-user-xmark"></i>
+                <span id="attAbsent">36</span>
+                <small>Absent</small>
+              </div>
+              <div class="quick-stat glass-card">
+                <i class="fas fa-calendar-days"></i>
+                <span id="attTotalDays">30</span>
+                <small>Total Days</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-card glass-card">
+            <div class="table-header">
+              <h4><i class="fas fa-table"></i> Attendance Register</h4>
+              <div class="table-filters">
+                <input type="date" id="attDateFilter" onchange="filterAttendance()" />
+                <select id="attStatusFilter" onchange="filterAttendance()">
+                  <option value="">All Status</option>
+                  <option value="present">Present</option>
+                  <option value="absent">Absent</option>
+                </select>
+                <input type="text" placeholder="Search cadet..." id="attSearch" oninput="filterAttendance()" />
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" id="attendanceTable">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Cadet Name</th>
+                    <th>Rank</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAMPS SECTION -->
+        <section class="content-section" id="sec-camps">
+          <div class="section-title-bar">
+            <h2><i class="fas fa-tent"></i> Camp Details</h2>
+          </div>
+          <div class="camp-filters">
+            <button class="filter-btn active" onclick="filterCamps('all', this)">All Camps</button>
+            <button class="filter-btn" onclick="filterCamps('training', this)">Training</button>
+            <button class="filter-btn" onclick="filterCamps('adventure', this)">Adventure</button>
+            <button class="filter-btn" onclick="filterCamps('national', this)">National</button>
+          </div>
+          <div class="camps-grid" id="campsGrid"></div>
+        </section>
+
+        <!-- LEADERBOARD SECTION -->
+        <section class="content-section" id="sec-leaderboard">
+          <div class="section-title-bar">
+            <h2><i class="fas fa-trophy"></i> Best Cadet Leaderboard</h2>
+          </div>
+          <div class="lb-controls">
+            <input type="text" placeholder="Search cadet..." id="lbSearch" oninput="filterLeaderboard()" class="lb-search" />
+            <select id="lbFilter" onchange="filterLeaderboard()">
+              <option value="all">All Ranks</option>
+              <option value="gold">Gold</option>
+              <option value="silver">Silver</option>
+              <option value="bronze">Bronze</option>
+            </select>
+          </div>
+          <div class="podium" id="podium"></div>
+          <div class="table-card glass-card">
+            <div class="table-responsive">
+              <table class="data-table" id="leaderboardTable">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Cadet</th>
+                    <th>Wing</th>
+                    <th>Points</th>
+                    <th>Badge</th>
+                    <th>Attendance</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboardTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- FITNESS SECTION -->
+        <section class="content-section" id="sec-fitness">
+          <div class="section-title-bar">
+            <h2><i class="fas fa-heartbeat"></i> NCC Fitness Tracker</h2>
+          </div>
+          <div class="fitness-grid">
+            <div class="fit-card glass-card">
+              <h4><i class="fas fa-weight-scale"></i> BMI Calculator</h4>
+              <div class="fit-form">
+                <label>Height (cm)</label>
+                <input type="number" id="bmiHeight" placeholder="170" />
+                <label>Weight (kg)</label>
+                <input type="number" id="bmiWeight" placeholder="65" />
+                <button class="btn-primary-sm" onclick="calculateBMI()">Calculate BMI</button>
+              </div>
+              <div class="bmi-result" id="bmiResult" style="display:none">
+                <div class="bmi-value" id="bmiValue">22.5</div>
+                <div class="bmi-category" id="bmiCategory">Normal Weight</div>
+                <div class="bmi-scale">
+                  <div class="bmi-bar-wrap"><div class="bmi-bar-fill" id="bmiBarFill"></div></div>
+                  <div class="bmi-labels"><span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fit-card glass-card">
+              <h4><i class="fas fa-person-running"></i> Running Tracker</h4>
+              <div class="fit-form">
+                <label>Distance (km)</label>
+                <input type="number" id="runDist" placeholder="5" step="0.1" />
+                <label>Time (minutes)</label>
+                <input type="number" id="runTime" placeholder="30" />
+                <button class="btn-primary-sm" onclick="logRun()">Log Run</button>
+              </div>
+              <div class="run-history" id="runHistory"></div>
+            </div>
+
+            <div class="fit-card glass-card">
+              <h4><i class="fas fa-dumbbell"></i> Pushup Tracker</h4>
+              <div class="fit-form">
+                <label>Sets Completed</label>
+                <input type="number" id="pushupSets" placeholder="3" />
+                <label>Reps per Set</label>
+                <input type="number" id="pushupReps" placeholder="20" />
+                <button class="btn-primary-sm" onclick="logPushup()">Log Pushups</button>
+              </div>
+              <div class="pushup-history" id="pushupHistory"></div>
+            </div>
+
+            <div class="fit-card glass-card score-card">
+              <h4><i class="fas fa-star"></i> Fitness Score</h4>
+              <div class="score-display">
+                <div class="score-circle" id="scoreCircle">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="sc-bg" cx="60" cy="60" r="50"/>
+                    <circle class="sc-fill" id="scoreFill" cx="60" cy="60" r="50"/>
+                  </svg>
+                  <span id="scoreText">82</span>
+                </div>
+                <div class="score-breakdown">
+                  <div class="sb-item"><span>Running</span><div class="sb-bar"><div class="sb-fill" style="width:78%"></div></div><span>78</span></div>
+                  <div class="sb-item"><span>Pushups</span><div class="sb-bar"><div class="sb-fill" style="width:85%"></div></div><span>85</span></div>
+                  <div class="sb-item"><span>BMI</span><div class="sb-bar"><div class="sb-fill" style="width:92%"></div></div><span>92</span></div>
+                  <div class="sb-item"><span>Attendance</span><div class="sb-bar"><div class="sb-fill" style="width:91%"></div></div><span>91</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fit-card glass-card tips-card">
+              <h4><i class="fas fa-lightbulb"></i> Fitness Tips</h4>
+              <div class="tips-list">
+                <div class="tip-item"><i class="fas fa-apple-whole"></i><p>Consume a balanced diet rich in proteins and complex carbs before training sessions.</p></div>
+                <div class="tip-item"><i class="fas fa-water"></i><p>Stay hydrated — drink at least 3-4 litres of water daily during field training.</p></div>
+                <div class="tip-item"><i class="fas fa-moon"></i><p>Ensure 7-8 hours of quality sleep for optimal recovery and performance.</p></div>
+                <div class="tip-item"><i class="fas fa-person-running"></i><p>Warm up for 10 minutes before any physical activity to prevent injuries.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HQ OVERSIGHT SECTION -->
+        <section class="content-section" id="sec-profile">
+          <div class="section-title-bar">
+            <h2><i class="fas fa-building-columns"></i> Directorate Command & Cadet Oversight Portal</h2>
+            <span class="wing-chip" id="profileWingBadge">Central Command</span>
+          </div>
+          <div class="profile-layout">
+            <div class="profile-card glass-card" id="profileCard">
+              <div class="pc-banner" id="profileBanner"></div>
+              <div class="pc-avatar" id="profileAvatar"><i class="fas fa-user-shield"></i></div>
+              <div class="pc-info">
+                <h2 id="profileName">Commanding Officer</h2>
+                <span class="rank-badge" id="profileRankBadge">Tri-Service Director</span>
+                <span class="wing-badge-sm" id="profileWingBadgeSm">NCC Central Command Directorate</span>
+              </div>
+              <div class="pc-stats">
+                <div class="pc-stat"><span id="pcAtt">1,010</span><small>Total Cadets</small></div>
+                <div class="pc-stat"><span id="pcFit">3</span><small>Wings Active</small></div>
+                <div class="pc-stat"><span id="pcPts">15</span><small>Camps Overseen</small></div>
+              </div>
+              <div class="pc-details">
+                <div class="pc-detail-row"><i class="fas fa-id-badge"></i><span id="pcRegNo">HQ-DIR-2025-OVERWATCH</span></div>
+                <div class="pc-detail-row"><i class="fas fa-building"></i><span id="pcUnit">NCC Headquarters Directorate Command</span></div>
+                <div class="pc-detail-row"><i class="fas fa-envelope"></i><span id="pcEmail">command.directorate@ncc.gov.in</span></div>
+                <div class="pc-detail-row"><i class="fas fa-shield-halved"></i><span>Supervising Army, Navy & Air Wings</span></div>
+              </div>
+            </div>
+            <div class="profile-right">
+              <div class="achievements-card glass-card">
+                <h4><i class="fas fa-layer-group"></i> Wing Command Breakdown</h4>
+                <div class="wing-breakdown-grid">
+                  <div class="wing-summary-box army-box" onclick="selectWing('army')">
+                    <i class="fas fa-shield-halved"></i>
+                    <div>
+                      <strong>Army Wing Command</strong>
+                      <small>420 Cadets • 91% Attendance</small>
+                    </div>
+                    <span class="btn-xs">Select</span>
+                  </div>
+                  <div class="wing-summary-box navy-box" onclick="selectWing('navy')">
+                    <i class="fas fa-anchor"></i>
+                    <div>
+                      <strong>Navy Wing Operations</strong>
+                      <small>310 Cadets • 88% Attendance</small>
+                    </div>
+                    <span class="btn-xs">Select</span>
+                  </div>
+                  <div class="wing-summary-box air-box" onclick="selectWing('air')">
+                    <i class="fas fa-jet-fighter-up"></i>
+                    <div>
+                      <strong>Air Wing Flight Control</strong>
+                      <small>280 Cadets • 94% Attendance</small>
+                    </div>
+                    <span class="btn-xs">Select</span>
+                  </div>
+                </div>
+              </div>
+              <div class="certificates-card glass-card">
+                <h4><i class="fas fa-user-gear"></i> Directorate Command Officers</h4>
+                <div class="certs-list" id="commandOfficersList">
+                  <div class="cert-item">
+                    <div class="cert-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="cert-info">
+                      <div class="cert-name">Col. R. S. Rathore</div>
+                      <div class="cert-date">Army Wing Commanding Officer</div>
+                    </div>
+                    <span class="cert-status">Active</span>
+                  </div>
+                  <div class="cert-item">
+                    <div class="cert-icon"><i class="fas fa-anchor"></i></div>
+                    <div class="cert-info">
+                      <div class="cert-name">Cdr. V. K. Nambiar</div>
+                      <div class="cert-date">Navy Wing Operations Lead</div>
+                    </div>
+                    <span class="cert-status">Active</span>
+                  </div>
+                  <div class="cert-item">
+                    <div class="cert-icon"><i class="fas fa-plane"></i></div>
+                    <div class="cert-info">
+                      <div class="cert-name">Gp Capt. A. S. Gill</div>
+                      <div class="cert-date">Air Wing Flight Commander</div>
+                    </div>
+                    <span class="cert-status">Active</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- CADET MANAGEMENT PANEL -->
+<div class="achievements-card glass-card" id="cadetManagementPanel">
+
+  <div class="table-header">
+    <h4>
+      <i class="fas fa-users"></i>
+      Cadet Management
+    </h4>
+
+    <button class="btn-primary-sm" onclick="openAddCadetModal()">
+      <i class="fas fa-user-plus"></i>
+      Add Cadet
+    </button>
+  </div>
+
+  <div class="table-filters" style="padding:15px">
+    <input
+      type="text"
+      id="cadetSearch"
+      placeholder="Search cadet..."
+      oninput="renderManagedCadets()"
+    />
+
+    <select id="cadetWingFilter" onchange="renderManagedCadets()">
+      <option value="all">All Wings</option>
+      <option value="army">Army</option>
+      <option value="navy">Navy</option>
+      <option value="air">Air Force</option>
+    </select>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Rank</th>
+          <th>Points</th>
+          <th>Attendance</th>
+          <th>Badge</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="managedCadetsTbody">
+        <tr>
+          <td colspan="6" style="text-align:center;padding:25px">
+            Cadet records will load here.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+<!-- END CADET MANAGEMENT PANEL -->
+ <!-- ADD CADET MODAL -->
+<div id="addCadetModal" class="modal-overlay" style="display:none;">
+
+  <div class="modal-content glass-card">
+
+    <div class="table-header">
+      <h3><i class="fas fa-user-plus"></i> Add New Cadet</h3>
+
+      <button type="button" onclick="closeAddCadetModal()">
+        &times;
+      </button>
+    </div>
+
+    <form id="addCadetForm">
+
+      <label>Cadet Name</label>
+      <input type="text" id="newCadetName" required
+        placeholder="Enter cadet name">
+
+      <label>Rank</label>
+      <select id="newCadetRank" required>
+        <option value="">Select Rank</option>
+        <option>Cadet</option>
+        <option>Lance Corporal</option>
+        <option>Corporal</option>
+        <option>Sergeant</option>
+        <option>Under Officer</option>
+        <option>Senior Under Officer</option>
+      </select>
+
+      <label>Wing</label>
+      <select id="newCadetWing" required>
+        <option value="army">Army</option>
+        <option value="navy">Navy</option>
+        <option value="air">Air Force</option>
+      </select>
+
+      <label>Points</label>
+      <input type="number" id="newCadetPoints"
+        min="0" value="0" required>
+
+      <label>Attendance (%)</label>
+      <input type="number" id="newCadetAtt"
+        min="0" max="100" step="0.01" value="0" required>
+
+      <label>Badge</label>
+      <select id="newCadetBadge">
+        <option value="bronze">Bronze</option>
+        <option value="silver">Silver</option>
+        <option value="gold">Gold</option>
+      </select>
+
+      <button type="submit" class="btn-primary-sm">
+        Save Cadet
+      </button>
+
+    </form>
+  </div>
+</div>
+<!-- END ADD CADET MODAL -->
+ <!-- EDIT CADET MODAL -->
+<div id="editCadetModal" class="modal-overlay" style="display:none;">
+
+  <div class="modal-content glass-card">
+
+    <div class="table-header">
+      <h3>
+        <i class="fas fa-user-edit"></i>
+        Edit Cadet
+      </h3>
+
+      <button type="button" onclick="closeEditCadetModal()">
+        &times;
+      </button>
+    </div>
+
+    <form id="editCadetForm">
+
+      <input type="hidden" id="editCadetId">
+      <input type="hidden" id="editCadetWing">
+
+      <label>Cadet Name</label>
+      <input type="text" id="editCadetName" required>
+
+      <label>Rank</label>
+      <select id="editCadetRank" required>
+        <option>Cadet</option>
+        <option>Lance Corporal</option>
+        <option>Corporal</option>
+        <option>Sergeant</option>
+        <option>Under Officer</option>
+        <option>Senior Under Officer</option>
+      </select>
+
+      <label>Wing</label>
+      <input type="text" id="editCadetWingDisplay" readonly>
+
+      <label>Points</label>
+      <input type="number" id="editCadetPoints"
+        min="0" required>
+
+      <label>Attendance (%)</label>
+      <input type="number" id="editCadetAtt"
+        min="0" max="100" step="0.01" required>
+
+      <label>Badge</label>
+      <select id="editCadetBadge">
+        <option value="bronze">Bronze</option>
+        <option value="silver">Silver</option>
+        <option value="gold">Gold</option>
+      </select>
+
+      <button type="submit" class="btn-primary-sm">
+        Save Changes
+      </button>
+
+    </form>
+  </div>
+</div>
+<!-- END EDIT CADET MODAL -->
+        </section>
+
+      </div><!-- end sections-wrapper -->
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Mark Attendance Modal -->
+  <div class="modal-overlay" id="addAttModal">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h3><i class="fas fa-clipboard-check"></i> Mark Attendance</h3>
+        <button class="modal-close" onclick="closeModal('addAttModal')"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label>Cadet Name</label>
+        <input type="text" id="attCadetName" placeholder="Enter cadet name..." />
+        <label>Rank</label>
+        <select id="attCadetRank">
+          <option value="Senior Under Officer">Senior Under Officer</option>
+          <option value="Under Officer">Under Officer</option>
+          <option value="Sergeant">Sergeant</option>
+          <option value="Corporal">Corporal</option>
+          <option value="Lance Corporal">Lance Corporal</option>
+          <option value="Cadet">Cadet</option>
+        </select>
+        <label>Date</label>
+        <input type="date" id="attDate" />
+        <label>Status</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="togglePresent" onclick="setAttStatus('present')">Present</button>
+          <button class="toggle-btn" id="toggleAbsent" onclick="setAttStatus('absent')">Absent</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline-sm" onclick="closeModal('addAttModal')">Cancel</button>
+        <button class="btn-primary-sm" onclick="saveAttendance()">Save Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camp Application Modal -->
+  <div class="modal-overlay" id="campApplyModal">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h3><i class="fas fa-paper-plane"></i> Camp Application</h3>
+        <button class="modal-close" onclick="closeModal('campApplyModal')"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="camp-apply-name" id="campApplyName">Camp Title</div>
+        <label>Cadet Name</label>
+        <input type="text" id="applyName" />
+        <label>Regimental No.</label>
+        <input type="text" id="applyRegNo" />
+        <label>Reason for Selection</label>
+        <textarea id="applyReason" rows="3" placeholder="Brief statement of purpose..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline-sm" onclick="closeModal('campApplyModal')">Cancel</button>
+        <button class="btn-primary-sm" onclick="submitCampApply()">Submit Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h3><i class="fas fa-pen"></i> Edit Profile</h3>
+        <button class="modal-close" onclick="closeModal('editProfileModal')"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label>Name</label>
+        <input type="text" id="editName" />
+        <label>Rank</label>
+        <select id="editRank">
+          <option value="Senior Under Officer">Senior Under Officer</option>
+          <option value="Under Officer">Under Officer</option>
+          <option value="Sergeant">Sergeant</option>
+          <option value="Corporal">Corporal</option>
+          <option value="Lance Corporal">Lance Corporal</option>
+          <option value="Cadet">Cadet</option>
+        </select>
+        <label>NCC Unit</label>
+        <input type="text" id="editUnit" />
+        <label>Email Address</label>
+        <input type="email" id="editEmail" />
+        <label>Year Joined</label>
+        <input type="number" id="editYear" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline-sm" onclick="closeModal('editProfileModal')">Cancel</button>
+        <button class="btn-primary-sm" onclick="saveProfile()">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+  <script src="database.js"></script>
+</body>
+</html>
